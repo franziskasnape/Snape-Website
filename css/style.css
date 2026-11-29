@@ -761,27 +761,23 @@ form { display: flex; flex-direction: column; gap: 18px; }
 /* ---------------- Cookie consent ---------------- */
 .consent-banner {
   position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 100;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 18px 22px;
+  padding: 14px 24px;
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  gap: 12px 28px;
   flex-wrap: wrap;
 }
-.consent-text { flex: 1 1 280px; }
-.consent-title { display: block; margin-bottom: 4px; font-size: 0.95rem; color: var(--text); }
-.consent-banner p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
-.consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.consent-actions .btn { padding: 9px 20px; font-size: 0.9rem; }
+.consent-banner p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text); }
+.consent-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.consent-actions .btn { padding: 8px 22px; font-size: 0.9rem; }
 .consent-settings {
   background: none;
   border: 0;
