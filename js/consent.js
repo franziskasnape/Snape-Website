@@ -1,0 +1,58 @@
+/* Cookie consent banner (Google Consent Mode v2).
+   Defaults are set to "denied" in each page's <head> before Tag Manager loads;
+   this script shows the banner and records the visitor's choice. */
+(function () {
+  "use strict";
+  var KEY = "snape-consent";
+  var lang = document.documentElement.getAttribute("lang") === "de" ? "de" : "en";
+  var t = (window.translations && translations[lang]) || {};
+  function gtag() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
+  function setStored(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function getStored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+
+  function update(granted) {
+    var v = granted ? "granted" : "denied";
+    gtag("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+    window.dataLayer.push({ event: "consent_update" });
+  }
+
+  function build() {
+    var bar = document.createElement("div");
+    bar.className = "consent-banner";
+    bar.setAttribute("role", "dialog");
+    bar.setAttribute("aria-label", t["consent.title"] || "Cookies");
+    bar.innerHTML =
+      '<p></p><div class="consent-actions">' +
+      '<button type="button" class="btn consent-decline"></button>' +
+      '<button type="button" class="btn btn-solid consent-accept"></button></div>';
+    bar.querySelector("p").textContent = t["consent.text"] || "";
+    bar.querySelector(".consent-decline").textContent = t["consent.decline"] || "Decline";
+    bar.querySelector(".consent-accept").textContent = t["consent.accept"] || "Accept";
+    function choose(granted) {
+      setStored(granted ? "granted" : "denied");
+      update(granted);
+      bar.remove();
+    }
+    bar.querySelector(".consent-accept").addEventListener("click", function () { choose(true); });
+    bar.querySelector(".consent-decline").addEventListener("click", function () { choose(false); });
+    document.body.appendChild(bar);
+  }
+
+  function addFooterLink() {
+    var bottom = document.querySelector(".footer-bottom");
+    if (!bottom) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "consent-settings";
+    b.textContent = t["consent.settings"] || "Cookie settings";
+    b.addEventListener("click", function () {
+      if (!document.querySelector(".consent-banner")) build();
+    });
+    bottom.appendChild(b);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    addFooterLink();
+    if (!getStored()) build();
+  });
+})();

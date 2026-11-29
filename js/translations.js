@@ -5,6 +5,11 @@
 
 const translations = {
   en: {
+    "consent.title": "Cookies",
+    "consent.text": "We use cookies to measure how our website is used and to improve our advertising. You can accept or decline; your choice can be changed at any time.",
+    "consent.accept": "Accept",
+    "consent.decline": "Decline",
+    "consent.settings": "Cookie settings",
     "home.h1": "Conservation & Restoration of Paintings and Sculptures",
     "alt.home-13": "Close-up of paint loss revealing gold ground, with scale",
     "alt.home-02": "Pigments used for retouching and colour matching",
@@ -191,6 +196,11 @@ const translations = {
   },
 
   de: {
+    "consent.title": "Cookies",
+    "consent.text": "Wir verwenden Cookies, um die Nutzung unserer Website zu messen und unsere Werbung zu verbessern. Sie können zustimmen oder ablehnen; Ihre Wahl lässt sich jederzeit ändern.",
+    "consent.accept": "Akzeptieren",
+    "consent.decline": "Ablehnen",
+    "consent.settings": "Cookie-Einstellungen",
     "home.h1": "Konservierung & Restaurierung von Gemälden und Skulpturen",
     "alt.about-portrait-theaterkulissen": "Porträt der Konservatorin-Restauratorin vor grossen gemalten Theaterkulissen",
     "alt.home-01": "Rissschaden im Leinwandträger eines Gemäldes",
