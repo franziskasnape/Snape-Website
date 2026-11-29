@@ -26,6 +26,11 @@
       if (value !== undefined) el.textContent = value;
     });
 
+    document.querySelectorAll("[data-i18n-content]").forEach(function (el) {
+      var value = translations[lang][el.getAttribute("data-i18n-content")];
+      if (value !== undefined) el.setAttribute("content", value);
+    });
+
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-placeholder");
       var value = translations[lang][key];

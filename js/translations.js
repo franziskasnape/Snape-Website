@@ -5,6 +5,14 @@
 
 const translations = {
   en: {
+    "meta.home.title": "Snape Art Conservation | Painting & Sculpture Conservation",
+    "meta.home.description": "Conservation and restoration studio for paintings and sculptures in Richterswil near Zurich, Switzerland. From old masters to contemporary works.",
+    "meta.services.title": "Conservation & Restoration Services | Snape Art Conservation",
+    "meta.services.description": "Investigation and analysis, conservation and restoration, condition reporting, collection care and exhibition support for paintings and sculptures.",
+    "meta.about.title": "About Us | Snape Art Conservation",
+    "meta.about.description": "Meet conservator-restorer Franziska Snape: training, experience and professional memberships (SKR, VDR).",
+    "meta.contact.title": "Contact | Snape Art Conservation",
+    "meta.contact.description": "Get in touch with Snape Art Conservation for a condition assessment or treatment proposal. Appointments available on request.",
     "nav.home": "Home",
     "nav.services": "Services",
     "nav.about": "About Us",
@@ -161,6 +169,14 @@ const translations = {
   },
 
   de: {
+    "meta.home.title": "Snape Art Conservation | Restaurierung Gemälde & Skulpturen",
+    "meta.home.description": "Atelier für Konservierung und Restaurierung von Gemälden und Skulpturen in Richterswil bei Zürich. Von Alten Meistern bis zur zeitgenössischen Kunst.",
+    "meta.services.title": "Konservierung & Restaurierung | Snape Art Conservation",
+    "meta.services.description": "Untersuchung und Analyse, Konservierung und Restaurierung, Zustandsberichte, Sammlungspflege und Ausstellungsbetreuung für Gemälde und Skulpturen.",
+    "meta.about.title": "Über uns | Snape Art Conservation",
+    "meta.about.description": "Lernen Sie die Konservatorin-Restauratorin Franziska Snape kennen: Ausbildung, Erfahrung und Mitgliedschaften (SKR, VDR).",
+    "meta.contact.title": "Kontakt | Snape Art Conservation",
+    "meta.contact.description": "Kontaktieren Sie Snape Art Conservation für eine Zustandsbeurteilung oder ein Behandlungskonzept. Termine nach Vereinbarung.",
     "nav.home": "Startseite",
     "nav.services": "Leistungen",
     "nav.about": "Über uns",
