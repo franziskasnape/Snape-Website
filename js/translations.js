@@ -5,6 +5,7 @@
 
 const translations = {
   en: {
+    "home.h1": "Conservation & Restoration of Paintings and Sculptures",
     "alt.home-13": "Close-up of paint loss revealing gold ground, with scale",
     "alt.home-02": "Pigments used for retouching and colour matching",
     "alt.home-14": "Visual and infrared light comparison of a portrait detail",
@@ -46,7 +47,7 @@ const translations = {
     // Home
     "home.eyebrow": "Conservation & Restoration Studio",
     "home.title.line1": "Welcome to",
-    "home.lead": "Conservation and restoration studio for paintings and sculptures, from old masters to contemporary works.",
+    "home.lead": "Snape Art Conservation is a studio in Richterswil near Zurich, caring for artworks from old masters to contemporary works.",
     "home.cta.contact": "Get in touch",
     "home.cta.services": "View services",
     "home.intro.title": "Careful hands, scientific rigour",
@@ -190,6 +191,7 @@ const translations = {
   },
 
   de: {
+    "home.h1": "Konservierung & Restaurierung von Gemälden und Skulpturen",
     "alt.about-portrait-theaterkulissen": "Porträt der Konservatorin-Restauratorin vor grossen gemalten Theaterkulissen",
     "alt.home-01": "Rissschaden im Leinwandträger eines Gemäldes",
     "alt.home-02": "Pigmente für Retusche und Farbabstimmung",
@@ -231,7 +233,7 @@ const translations = {
     // Home
     "home.eyebrow": "Atelier für Konservierung & Restaurierung",
     "home.title.line1": "Willkommen bei",
-    "home.lead": "Atelier für Konservierung und Restaurierung von Gemälden und Skulpturen, von Alten Meistern bis zur Gegenwartskunst.",
+    "home.lead": "Snape Art Conservation ist ein Atelier in Richterswil bei Zürich und betreut Kunstwerke von Alten Meistern bis zur Gegenwartskunst.",
     "home.cta.contact": "Kontakt aufnehmen",
     "home.cta.services": "Leistungen ansehen",
     "home.intro.title": "Sorgfältige Hände, wissenschaftliche Präzision",
