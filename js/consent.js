@@ -5,7 +5,8 @@
   "use strict";
   var KEY = "snape-consent";
   var lang = document.documentElement.getAttribute("lang") === "de" ? "de" : "en";
-  var t = (window.translations && translations[lang]) || {};
+  // translations is a top-level const (not a window property), so reference it directly.
+  var t = (typeof translations !== "undefined" && translations[lang]) || {};
   function gtag() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
   function setStored(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function getStored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
