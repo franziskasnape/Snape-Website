@@ -343,8 +343,9 @@ section { padding: 56px 0; }
 
 /* ---------------- Homepage hero simple + hero reel ---------------- */
 .hero-simple { padding: 32px 0 16px; text-align: left; }
-.hero-simple .hero-copy { max-width: 720px; }
-.hero-simple .lead { font-size: 1.15rem; max-width: 56ch; }
+.hero-simple .hero-copy { max-width: 860px; }
+.hero-simple h1, .hero-simple .lead { text-wrap: balance; }
+.hero-simple .lead { font-size: 1.15rem; max-width: 60ch; }
 
 /* Page headlines scale in lockstep with the logo wordmark, so titles read
    as the same size as the logo (and each other) at every breakpoint. */
@@ -776,7 +777,9 @@ form { display: flex; flex-direction: column; gap: 18px; }
   gap: 20px;
   flex-wrap: wrap;
 }
-.consent-banner p { margin: 0; flex: 1 1 280px; font-size: 0.9rem; color: var(--text); }
+.consent-text { flex: 1 1 280px; }
+.consent-title { display: block; margin-bottom: 4px; font-size: 0.95rem; color: var(--text); }
+.consent-banner p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
 .consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .consent-actions .btn { padding: 9px 20px; font-size: 0.9rem; }
 .consent-settings {

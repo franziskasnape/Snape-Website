@@ -22,14 +22,16 @@
     bar.setAttribute("role", "dialog");
     bar.setAttribute("aria-label", t["consent.title"] || "Cookies");
     bar.innerHTML =
-      '<p></p><div class="consent-actions">' +
+      '<div class="consent-text"><strong class="consent-title"></strong><p></p></div>' +
+      '<div class="consent-actions">' +
       '<button type="button" class="btn consent-decline"></button>' +
       '<button type="button" class="btn btn-solid consent-accept"></button></div>';
+    bar.querySelector(".consent-title").textContent = t["consent.title"] || "Cookies";
     var p = bar.querySelector("p");
     p.textContent = (t["consent.text"] || "") + " ";
     var a = document.createElement("a");
     a.href = "privacy.html";
-    a.textContent = t["consent.link"] || "Privacy policy";
+    a.textContent = t["consent.link"] || "Read our privacy policy";
     a.className = "consent-link";
     p.appendChild(a);
     bar.querySelector(".consent-decline").textContent = t["consent.decline"] || "Decline";
