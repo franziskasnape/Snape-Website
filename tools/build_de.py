@@ -4,7 +4,7 @@ Run from the site root after ANY content change:  python3 tools/build_de.py
 Edit text in js/translations.js (and the English HTML); never edit de/*.html by hand."""
 import re, json, html, os
 BASE = "https://snape-conservation.com"
-PAGES = {"index.html": "", "services.html": "services", "about.html": "about", "contact.html": "contact"}
+PAGES = {"index.html": "", "services.html": "services", "about.html": "about", "contact.html": "contact", "privacy.html": "privacy", "imprint.html": "imprint"}
 
 import subprocess
 tr = json.loads(subprocess.check_output(["node", "-e",

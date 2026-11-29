@@ -790,3 +790,15 @@ form { display: flex; flex-direction: column; gap: 18px; }
   cursor: pointer;
 }
 .consent-settings:hover { color: var(--accent-light); }
+
+/* ---------------- Legal pages ---------------- */
+.legal { max-width: 760px; }
+.legal h1 { font-size: 2.2rem; }
+.legal h2 { font-size: 1.25rem; margin-top: 2em; }
+.legal p { font-size: 1rem; }
+.legal-updated { font-size: 0.85rem; margin-bottom: 1.2em; }
+.footer-legal { margin-left: 16px; }
+.footer-legal a { text-decoration: underline; }
+.footer-legal a:hover { color: var(--accent-light); }
+
+.consent-link { text-decoration: underline; }

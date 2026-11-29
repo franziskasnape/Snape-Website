@@ -56,4 +56,32 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/contact"/>
   </url>
+  <url>
+    <loc>https://snape-conservation.com/privacy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://snape-conservation.com/de/privacy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://snape-conservation.com/imprint</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/imprint"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/imprint"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/imprint"/>
+  </url>
+  <url>
+    <loc>https://snape-conservation.com/de/imprint</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/imprint"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/imprint"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/imprint"/>
+  </url>
 </urlset>

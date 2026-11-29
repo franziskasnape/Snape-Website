@@ -25,7 +25,13 @@
       '<p></p><div class="consent-actions">' +
       '<button type="button" class="btn consent-decline"></button>' +
       '<button type="button" class="btn btn-solid consent-accept"></button></div>';
-    bar.querySelector("p").textContent = t["consent.text"] || "";
+    var p = bar.querySelector("p");
+    p.textContent = (t["consent.text"] || "") + " ";
+    var a = document.createElement("a");
+    a.href = "privacy.html";
+    a.textContent = t["consent.link"] || "Privacy policy";
+    a.className = "consent-link";
+    p.appendChild(a);
     bar.querySelector(".consent-decline").textContent = t["consent.decline"] || "Decline";
     bar.querySelector(".consent-accept").textContent = t["consent.accept"] || "Accept";
     function choose(granted) {
