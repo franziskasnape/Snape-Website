@@ -16,7 +16,12 @@
 
   function alternateUrl(lang) {
     var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
-    return link ? new URL(link.getAttribute("href")).pathname : null;
+    if (!link) return null;
+    var path = new URL(link.getAttribute("href")).pathname;
+    // Live site uses extensionless URLs (/de/about); a plain local file server
+    // needs the .html — mirror whichever style the current page uses.
+    if (/\.html$/.test(window.location.pathname) && !/\/$/.test(path) && !/\.html$/.test(path)) path += ".html";
+    return path;
   }
 
   // First visit only: send German-language browsers to the German pages.
