@@ -30,7 +30,7 @@
     var p = bar.querySelector("p");
     p.textContent = (t["consent.text"] || "") + " ";
     var a = document.createElement("a");
-    a.href = "privacy.html";
+    a.href = lang === "de" ? "datenschutz.html" : "privacy.html";
     a.textContent = t["consent.link"] || "Read our privacy policy";
     a.className = "consent-link";
     p.appendChild(a);

@@ -31,50 +31,79 @@ try{if(localStorage.getItem('snape-consent')==='granted'){gtag('consent','update
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://snape-conservation.com/#business",
-  "name": "Snape Art Conservation",
-  "description": "Conservation and restoration studio for paintings and sculptures.",
-  "url": "https://snape-conservation.com/",
-  "logo": "https://snape-conservation.com/images/og-image.jpg",
-  "image": "https://snape-conservation.com/images/og-image.jpg",
-  "telephone": "+41786521080",
-  "email": "info@snape-conservation.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Erlenstrasse 89",
-    "postalCode": "8805",
-    "addressLocality": "Richterswil",
-    "addressCountry": "CH"
-  },
-  "areaServed": [
+  "@graph": [
     {
-      "@type": "Country",
-      "name": "Switzerland"
+      "@type": "WebSite",
+      "@id": "https://snape-conservation.com/#website",
+      "url": "https://snape-conservation.com/",
+      "name": "Snape Art Conservation",
+      "inLanguage": [
+        "en",
+        "de"
+      ],
+      "publisher": {
+        "@id": "https://snape-conservation.com/#business"
+      }
     },
     {
-      "@type": "Country",
-      "name": "Germany"
-    },
-    {
-      "@type": "Country",
-      "name": "Austria"
+      "@type": "LocalBusiness",
+      "@id": "https://snape-conservation.com/#business",
+      "name": "Snape Art Conservation",
+      "description": "Conservation and restoration studio for paintings and sculptures.",
+      "url": "https://snape-conservation.com/",
+      "logo": "https://snape-conservation.com/images/logo-square.png",
+      "image": "https://snape-conservation.com/images/og-image.jpg",
+      "telephone": "+41786521080",
+      "email": "info@snape-conservation.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Erlenstrasse 89",
+        "postalCode": "8805",
+        "addressLocality": "Richterswil",
+        "addressRegion": "ZH",
+        "addressCountry": "CH"
+      },
+      "hasMap": "https://maps.google.com/?q=Erlenstrasse+89,+8805+Richterswil,+Switzerland",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+41786521080",
+        "email": "info@snape-conservation.com",
+        "availableLanguage": [
+          "German",
+          "English"
+        ]
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Switzerland"
+        },
+        {
+          "@type": "Country",
+          "name": "Germany"
+        },
+        {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      ],
+      "knowsAbout": [
+        "Painting conservation",
+        "Sculpture conservation",
+        "Art restoration",
+        "Technical art examination",
+        "Collection care"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Franziska Snape",
+        "jobTitle": "Conservator-Restorer"
+      },
+      "sameAs": [
+        "https://www.instagram.com/snapeconservation/"
+      ]
     }
-  ],
-  "knowsAbout": [
-    "Painting conservation",
-    "Sculpture conservation",
-    "Art restoration",
-    "Technical art examination",
-    "Collection care"
-  ],
-  "founder": {
-    "@type": "Person",
-    "name": "Franziska Snape",
-    "jobTitle": "Conservator-Restorer"
-  },
-  "sameAs": [
-    "https://www.instagram.com/snapeconservation/"
   ]
 }
 </script>

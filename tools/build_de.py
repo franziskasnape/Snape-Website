@@ -5,6 +5,9 @@ Edit text in js/translations.js (and the English HTML); never edit de/*.html by 
 import re, json, html, os
 BASE = "https://snape-conservation.com"
 PAGES = {"index.html": "", "services.html": "services", "about.html": "about", "contact.html": "contact", "privacy.html": "privacy", "imprint.html": "imprint"}
+# German URL slugs (file name without .html); the home page stays index
+DE_SLUG = {"index.html": "", "services.html": "leistungen", "about.html": "ueber-uns", "contact.html": "kontakt", "privacy.html": "datenschutz", "imprint.html": "impressum"}
+DE_FILE = {k: ("index.html" if v == "" else v + ".html") for k, v in DE_SLUG.items()}
 
 import subprocess
 tr = json.loads(subprocess.check_output(["node", "-e",
@@ -12,8 +15,8 @@ tr = json.loads(subprocess.check_output(["node", "-e",
 esc = lambda s: html.escape(s, quote=False)
 escq = lambda s: html.escape(s, quote=True)
 
-def alt_links(path):
-    en = f"{BASE}/{path}"; de = f"{BASE}/de/{path}"
+def alt_links(path, slug):
+    en = f"{BASE}/{path}"; de = f"{BASE}/de/{slug}"
     return (f'<link rel="alternate" hreflang="en" href="{en}">\n'
             f'<link rel="alternate" hreflang="de" href="{de}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{en}">\n')
@@ -21,9 +24,10 @@ def alt_links(path):
 for src, path in PAGES.items():
     h = open(src, encoding="utf-8").read()
     # 1) make sure the English page carries hreflang links
-    if 'hreflang="de"' not in h:
-        h = re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m.group(1) + alt_links(path), h, count=1)
-        open(src, "w", encoding="utf-8").write(h)
+    slug = DE_SLUG[src]
+    h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', "", h)
+    h = re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m.group(1) + alt_links(path, slug), h, count=1)
+    open(src, "w", encoding="utf-8").write(h)
     d = h
     # 2) translate text
     def repl_text(m):
@@ -44,7 +48,7 @@ for src, path in PAGES.items():
                lambda m: m.group(1) + m.group(4) + m.group(3) + m.group(4) + m.group(5), d)
     # 4) language, canonical, og:url
     d = d.replace('<html lang="en">', '<html lang="de">', 1)
-    de_url = f"{BASE}/de/{path}"
+    de_url = f"{BASE}/de/{slug}"
     d = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + de_url, d, count=1)
     d = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + de_url, d, count=1)
     d = d.replace('<meta property="og:type"', '<meta property="og:locale" content="de_CH">\n<meta property="og:type"', 1)
@@ -52,17 +56,21 @@ for src, path in PAGES.items():
         d = re.sub(r'("description": ")[^"]*', lambda m: m.group(1) + "Atelier für Konservierung und Restaurierung von Gemälden und Skulpturen.", d, count=1)
     # 5) asset paths now live one level up
     d = re.sub(r'((?:src|href|data-src-de)=")((?:images|css|js)/)', r'\1../\2', d)
+    # internal page links point to the German file names
+    for en_file, de_file in DE_FILE.items():
+        d = d.replace(f'href="{en_file}"', f'href="{de_file}"')
     os.makedirs("de", exist_ok=True)
-    open(os.path.join("de", src), "w", encoding="utf-8").write(d)
+    open(os.path.join("de", DE_FILE[src]), "w", encoding="utf-8").write(d)
     print("built de/" + src)
 
 # sitemap with hreflang alternates
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-for path in PAGES.values():
-    for loc in (f"{BASE}/{path}", f"{BASE}/de/{path}"):
+for src_, path in PAGES.items():
+    slug = DE_SLUG[src_]
+    for loc in (f"{BASE}/{path}", f"{BASE}/de/{slug}"):
         sm.append(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>2026-11-29</lastmod>")
-        for lang, u in (("en", f"{BASE}/{path}"), ("de", f"{BASE}/de/{path}")):
+        for lang, u in (("en", f"{BASE}/{path}"), ("de", f"{BASE}/de/{slug}")):
             sm.append(f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{u}"/>')
         sm.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{path}"/>\n  </url>')
 sm.append("</urlset>")
