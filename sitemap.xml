@@ -1,19 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://snape-conservation.com/</loc>
     <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/"/>
+  </url>
+  <url>
+    <loc>https://snape-conservation.com/de/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/"/>
   </url>
   <url>
     <loc>https://snape-conservation.com/services</loc>
     <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/services"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/services"/>
+  </url>
+  <url>
+    <loc>https://snape-conservation.com/de/services</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/services"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/services"/>
   </url>
   <url>
     <loc>https://snape-conservation.com/about</loc>
     <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/about"/>
+  </url>
+  <url>
+    <loc>https://snape-conservation.com/de/about</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/about"/>
   </url>
   <url>
     <loc>https://snape-conservation.com/contact</loc>
     <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/contact"/>
+  </url>
+  <url>
+    <loc>https://snape-conservation.com/de/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://snape-conservation.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://snape-conservation.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://snape-conservation.com/contact"/>
   </url>
 </urlset>

@@ -8,17 +8,32 @@
 
   var STORAGE_KEY = "snape-lang";
 
+  // Each language has its own URL (/ = English, /de/ = German). The page's
+  // <html lang> decides the language; the toggle navigates to the other URL.
   function getLang() {
-    var saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && translations[saved]) return saved;
+    return document.documentElement.getAttribute("lang") === "de" ? "de" : "en";
+  }
+
+  function alternateUrl(lang) {
+    var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+    return link ? new URL(link.getAttribute("href")).pathname : null;
+  }
+
+  // First visit only: send German-language browsers to the German pages.
+  function maybeRedirectToBrowserLanguage() {
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (saved) return;
     var browserLang = (navigator.language || "en").slice(0, 2);
-    return translations[browserLang] ? browserLang : "en";
+    if (browserLang === "de" && getLang() === "en") {
+      var url = alternateUrl("de");
+      if (url) { try { localStorage.setItem(STORAGE_KEY, "de"); } catch (e) {} window.location.replace(url + window.location.hash); }
+    }
   }
 
   function applyLanguage(lang) {
     if (!translations[lang]) lang = "en";
     document.documentElement.setAttribute("lang", lang);
-    localStorage.setItem(STORAGE_KEY, lang);
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
@@ -58,7 +73,11 @@
   function initLangToggle() {
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        applyLanguage(btn.getAttribute("data-lang"));
+        var target = btn.getAttribute("data-lang");
+        try { localStorage.setItem(STORAGE_KEY, target); } catch (e) {}
+        if (target === getLang()) return;
+        var url = alternateUrl(target);
+        if (url) window.location.href = url;
       });
     });
   }
@@ -245,6 +264,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    maybeRedirectToBrowserLanguage();
     applyLanguage(getLang());
     initLangToggle();
     initMobileNav();
