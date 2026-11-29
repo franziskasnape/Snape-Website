@@ -46,6 +46,11 @@
       if (value !== undefined) el.setAttribute("content", value);
     });
 
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var value = translations[lang][el.getAttribute("data-i18n-alt")];
+      if (value !== undefined) el.setAttribute("alt", value);
+    });
+
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-placeholder");
       var value = translations[lang][key];

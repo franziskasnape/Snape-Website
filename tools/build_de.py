@@ -38,6 +38,7 @@ for src, path in PAGES.items():
         return f
     d = re.sub(r'<[^>]*\sdata-i18n-content="[^"]+"[^>]*>', repl_attr("data-i18n-content", "content"), d)
     d = re.sub(r'<[^>]*\sdata-i18n-placeholder="[^"]+"[^>]*>', repl_attr("data-i18n-placeholder", "placeholder"), d)
+    d = re.sub(r'<img\b[^>]*\sdata-i18n-alt="[^"]+"[^>]*>', repl_attr("data-i18n-alt", "alt"), d)
     # 3) German image variants
     d = re.sub(r'(<img\b[^>]*?\ssrc=")([^"]+)("[^>]*?\sdata-src-de=")([^"]+)(")',
                lambda m: m.group(1) + m.group(4) + m.group(3) + m.group(4) + m.group(5), d)
