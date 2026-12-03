@@ -226,84 +226,53 @@
   function initContactForm() {
     var form = document.querySelector("#contact-form");
     if (!form) return;
-    // Submits directly via FormSubmit.co (no backend needed, no account setup
-    // required by the site owner beyond confirming the destination inbox once).
-    // FormSubmit's file-upload support only works with a real, native
-    // multipart form submission (fetch/AJAX silently drops attachments), so
-    // the form targets a hidden iframe instead of using fetch — this avoids
-    // a page reload while still submitting the form the "normal" way.
-    var frame = document.querySelector("#formsubmit-frame");
-    var MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB, FormSubmit's limit
-    var justSubmitted = false;
+    // The form posts to our own endpoint (/api/contact, see worker/index.js), which
+    // emails the enquiry to the studio. No page reload; status shown under the button.
+    var MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
     form.addEventListener("submit", function (e) {
+      e.preventDefault();
       var lang = document.documentElement.getAttribute("lang") || "en";
       var status = form.querySelector(".form-status");
       var submitBtn = form.querySelector('button[type="submit"]');
       var fileInput = form.querySelector("#attachment");
 
-      if (status) status.classList.remove("is-error");
-
-      if (fileInput && fileInput.files && fileInput.files[0] && fileInput.files[0].size > MAX_FILE_SIZE) {
-        e.preventDefault();
+      function fail() {
         if (status) {
           status.classList.add("is-error");
           status.textContent = translations[lang]["contact.form.error"];
         }
+        if (submitBtn) submitBtn.disabled = false;
+      }
+
+      if (status) status.classList.remove("is-error");
+
+      if (fileInput && fileInput.files && fileInput.files[0] && fileInput.files[0].size > MAX_FILE_SIZE) {
+        fail();
         return;
       }
 
       if (status) status.textContent = translations[lang]["contact.form.sending"];
       if (submitBtn) submitBtn.disabled = true;
 
-      // Preferred path: our own endpoint (/api/contact), which emails the studio directly.
-      // If it isn't available for any reason, fall back to the original FormSubmit.co
-      // submission (native form post into the hidden iframe) so enquiries are never lost.
-      e.preventDefault();
-      var data = new FormData(form);
       var controller = window.AbortController ? new AbortController() : null;
-      var timeout = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
-      fetch("/api/contact", { method: "POST", body: data, signal: controller ? controller.signal : undefined })
+      var timeout = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
+      fetch("/api/contact", { method: "POST", body: new FormData(form), signal: controller ? controller.signal : undefined })
         .then(function (res) {
           if (timeout) clearTimeout(timeout);
-          if (res.ok) { onSuccess(); return; }
-          if (res.status === 413) {
-            if (status) { status.classList.add("is-error"); status.textContent = translations[lang]["contact.form.error"]; }
-            if (submitBtn) submitBtn.disabled = false;
-            return;
-          }
-          nativeFallback();
+          if (!res.ok) { fail(); return; }
+          // Tell Google Tag Manager a contact enquiry was sent (used for the Google Ads conversion).
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "contact_form_submit" });
+          if (status) status.textContent = translations[lang]["contact.form.success"];
+          if (submitBtn) submitBtn.disabled = false;
+          form.reset();
         })
         .catch(function () {
           if (timeout) clearTimeout(timeout);
-          nativeFallback();
+          fail();
         });
     });
-
-    function onSuccess() {
-      var lang = document.documentElement.getAttribute("lang") || "en";
-      var status = form.querySelector(".form-status");
-      var submitBtn = form.querySelector('button[type="submit"]');
-      // Tell Google Tag Manager a contact enquiry was sent (used for the Google Ads conversion).
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "contact_form_submit" });
-      if (status) status.textContent = translations[lang]["contact.form.success"];
-      if (submitBtn) submitBtn.disabled = false;
-      form.reset();
-    }
-
-    function nativeFallback() {
-      justSubmitted = true;
-      form.submit(); // HTMLFormElement.submit() does not fire the submit event again
-    }
-
-    if (frame) {
-      frame.addEventListener("load", function () {
-        if (!justSubmitted) return; // ignore the iframe's initial blank load on page load
-        justSubmitted = false;
-        onSuccess();
-      });
-    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
