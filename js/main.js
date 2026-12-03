@@ -266,6 +266,9 @@
         var lang = document.documentElement.getAttribute("lang") || "en";
         var status = form.querySelector(".form-status");
         var submitBtn = form.querySelector('button[type="submit"]');
+        // Tell Google Tag Manager a contact enquiry was sent (used for the Google Ads conversion).
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "contact_form_submit" });
         if (status) status.textContent = translations[lang]["contact.form.success"];
         if (submitBtn) submitBtn.disabled = false;
         form.reset();
