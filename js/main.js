@@ -253,25 +253,55 @@
         return;
       }
 
-      // No preventDefault — let the browser submit natively into the hidden iframe.
-      justSubmitted = true;
       if (status) status.textContent = translations[lang]["contact.form.sending"];
       if (submitBtn) submitBtn.disabled = true;
+
+      // Preferred path: our own endpoint (/api/contact), which emails the studio directly.
+      // If it isn't available for any reason, fall back to the original FormSubmit.co
+      // submission (native form post into the hidden iframe) so enquiries are never lost.
+      e.preventDefault();
+      var data = new FormData(form);
+      var controller = window.AbortController ? new AbortController() : null;
+      var timeout = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+      fetch("/api/contact", { method: "POST", body: data, signal: controller ? controller.signal : undefined })
+        .then(function (res) {
+          if (timeout) clearTimeout(timeout);
+          if (res.ok) { onSuccess(); return; }
+          if (res.status === 413) {
+            if (status) { status.classList.add("is-error"); status.textContent = translations[lang]["contact.form.error"]; }
+            if (submitBtn) submitBtn.disabled = false;
+            return;
+          }
+          nativeFallback();
+        })
+        .catch(function () {
+          if (timeout) clearTimeout(timeout);
+          nativeFallback();
+        });
     });
+
+    function onSuccess() {
+      var lang = document.documentElement.getAttribute("lang") || "en";
+      var status = form.querySelector(".form-status");
+      var submitBtn = form.querySelector('button[type="submit"]');
+      // Tell Google Tag Manager a contact enquiry was sent (used for the Google Ads conversion).
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "contact_form_submit" });
+      if (status) status.textContent = translations[lang]["contact.form.success"];
+      if (submitBtn) submitBtn.disabled = false;
+      form.reset();
+    }
+
+    function nativeFallback() {
+      justSubmitted = true;
+      form.submit(); // HTMLFormElement.submit() does not fire the submit event again
+    }
 
     if (frame) {
       frame.addEventListener("load", function () {
         if (!justSubmitted) return; // ignore the iframe's initial blank load on page load
         justSubmitted = false;
-        var lang = document.documentElement.getAttribute("lang") || "en";
-        var status = form.querySelector(".form-status");
-        var submitBtn = form.querySelector('button[type="submit"]');
-        // Tell Google Tag Manager a contact enquiry was sent (used for the Google Ads conversion).
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "contact_form_submit" });
-        if (status) status.textContent = translations[lang]["contact.form.success"];
-        if (submitBtn) submitBtn.disabled = false;
-        form.reset();
+        onSuccess();
       });
     }
   }

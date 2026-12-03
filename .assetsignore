@@ -1,0 +1,8 @@
+# Files that live in the repo but must not be published as website files
+worker/
+tools/
+wrangler.jsonc
+README.md
+.claude/
+.assetsignore
+_redirects.bak
