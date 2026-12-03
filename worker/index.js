@@ -78,7 +78,14 @@ export default {
     } catch (e) {
       return json({ ok: false, error: "upstream" }, 502);
     }
-    if (!res.ok) return json({ ok: false, error: "upstream" }, 502);
+    if (!res.ok) {
+      // Surface Resend's own explanation (e.g. "domain is not verified") to help setup;
+      // it contains no secrets. Also written to the Worker logs.
+      let detail = "";
+      try { const e = await res.json(); detail = String(e.message || e.name || "").slice(0, 300); } catch (e) {}
+      console.error("Resend error", res.status, detail);
+      return json({ ok: false, error: "upstream", status: res.status, detail }, 502);
+    }
     return json({ ok: true });
   },
 };
